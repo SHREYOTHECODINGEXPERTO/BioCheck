@@ -1,116 +1,150 @@
 # BioCheck 💚❤️
 
-### AI-Powered Dating Bio Red Flag & Green Flag Classifier
+### AI-Powered Dating Bio Tone Classifier
 
-BioCheck is a Machine Learning-based application that analyses dating profile bios and identifies different relationship-related language patterns.
+BioCheck is an NLP and Machine Learning project that analyses the wording of dating profile bios and classifies them into three text categories:
 
-It aims to help users understand the tone and possible signals in a dating bio by classifying text into three categories:
+- 🟢 **Green Flag:** Positive or respectful wording patterns.
+- 🔴 **Red Flag:** Potentially concerning wording or relationship-intent signals.
+- 🟡 **Generic:** Neutral, unclear, or mixed wording patterns.
 
-- ❤️ **Red Flag:** Potentially concerning relationship language or intentions.
-- 💚 **Green Flag:** Positive relationship signals such as honesty, respect and communication.
-- 💛 **Generic:** Neutral, unclear or mixed signals that may require further interpretation.
+> **Important:** BioCheck analyses text patterns only. It cannot determine someone's actual personality, character, or intentions. Predictions may be inaccurate, especially with slang, sarcasm, short bios, or missing context.
 
-## 🚀 Features
+---
 
-- Dating bio text classification.
-- Red Flag, Green Flag and Generic predictions.
-- Machine Learning-based text analysis.
-- TF-IDF text feature extraction.
-- Logistic Regression classification.
-- Simple web interface built with Streamlit.
+## 🌐 Live Website
 
-## 🧠 Machine Learning Approach
+**Try BioCheck here:**
 
-BioCheck uses Natural Language Processing (NLP) and traditional Machine Learning techniques.
+👉 **[https://biocheck.streamlit.app/](https://biocheck.streamlit.app/)**
 
-**Model pipeline:**
+The app is hosted on Streamlit Community Cloud. On the free tier, an app may go to sleep after a period without visitors. When someone opens a sleeping app, Streamlit may need a little time to wake it up.
 
-1. Text preprocessing
-2. TF-IDF Vectorization
-3. Logistic Regression Classification
-4. Prediction of the bio category
+---
 
-### Technologies Used
+## ✨ Features
+
+- Enter a dating bio and receive a predicted category.
+- Classifies text as Red Flag, Green Flag, or Generic.
+- Uses a trained Machine Learning pipeline.
+- Simple browser-based interface built with Streamlit.
+- Displays prediction information provided by the model.
+
+---
+
+## 🧠 How It Works
+
+BioCheck uses Natural Language Processing (NLP) and supervised Machine Learning.
+
+1. **Text input:** The user enters a bio.
+2. **TF-IDF:** The text is converted into numerical features.
+3. **Logistic Regression:** The trained classifier predicts a category.
+4. **Result:** The application displays the predicted label and any available prediction scores.
+
+### Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Programming language |
-| Pandas | Data handling |
-| Scikit-learn | Machine Learning |
+| Python | Core programming language |
+| Streamlit | Web interface and hosting |
+| Scikit-learn | Machine Learning pipeline |
 | TF-IDF | Text feature extraction |
-| Logistic Regression | Classification |
-| Streamlit | Web application |
-| Joblib | Model saving and loading |
-| Google Colab | Model development |
+| Logistic Regression | Text classification |
+| Joblib | Loading the saved model |
+| Pandas / NumPy | Data and numerical operations |
+| Google Colab | Model development and training |
 
-## 📂 Project Structure
+---
+
+## 📁 Deployment Repository Structure
 
 ```text
 BioCheck/
-│
 ├── app.py
 ├── dating_bio_model.joblib
 ├── requirements.txt
 └── README.md
 ```
 
-## ⚙️ Run Locally
+- `app.py`: Streamlit application.
+- `dating_bio_model.joblib`: Saved, trained Machine Learning pipeline.
+- `requirements.txt`: Python dependencies required by the app.
+- `README.md`: Project and deployment documentation.
 
-**1. Clone the repository**
+---
+
+## 🚀 Run Locally
+
+### 1. Clone this repository
 
 ```bash
 git clone https://github.com/SHREYOTHECODINGEXPERTO/BioCheck.git
-```
-
-**2. Open the project folder**
-
-```bash
 cd BioCheck
 ```
 
-**3. Install dependencies**
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Run the application**
+### 3. Start the Streamlit app
 
 ```bash
 streamlit run app.py
 ```
 
-## 🔗 Model Development Repository
+The application will open in your browser at the local address shown in the terminal.
 
-The model development, dataset preparation, experimentation and Google Colab notebooks are maintained separately.
+---
 
-Explore the original development repository:
+## 🔄 Model Training and Updating
 
-[Dating App Red Flag Green Flag Bio Classifier](https://github.com/SHREYOTHECODINGEXPERTO/Dating-App-Red-Flag-Green-Flag-Bio-Classifier)
+The model development work is maintained in a separate repository:
 
-## 🌐 Live Application
+👉 **[Dating App Red Flag Green Flag Bio Classifier](https://github.com/SHREYOTHECODINGEXPERTO/Dating-App-Red-Flag-Green-Flag-Bio-Classifier)**
 
-The live application link will be added after successful deployment on Streamlit Community Cloud.
+That repository contains the model-development notebook and related training materials.
+
+To update the deployed model:
+
+1. Train and evaluate the model in the development repository.
+2. Export the complete fitted TF-IDF and Logistic Regression pipeline as `dating_bio_model.joblib`.
+3. Replace the existing `dating_bio_model.joblib` file in this BioCheck repository with the newly exported file.
+4. Commit the updated model to GitHub.
+5. Streamlit Community Cloud will detect the repository update and redeploy the app.
+
+**Important:** The saved model and the Scikit-learn version used to load it should be compatible. Only use model files from a trusted training process.
+
+---
 
 ## ⚠️ Limitations
 
-- Predictions are based on patterns learned from training data.
-- Slang, sarcasm, abbreviations and unfamiliar expressions may be misunderstood.
-- A phrase should not automatically determine someone's personality or intentions.
-- Predictions are informational and should not replace personal judgement.
+- The model's predictions depend on the quality and coverage of its labelled training data.
+- Gen Z slang, abbreviations, sarcasm, irony, and unfamiliar phrases may be misinterpreted.
+- Negation and context can change the meaning of a phrase.
+- Mixed or ambiguous wording may not fit neatly into one category.
+- Prediction scores are model estimates, not guarantees of correctness.
+- A label should not be treated as a definitive judgement about a person.
+
+---
 
 ## 🔮 Future Improvements
 
-- Better recognition of Gen Z slang and dating terminology.
-- Improved contextual and negation detection.
-- More diverse and accurately labelled training data.
-- Enhanced NLP techniques.
-- Improved classification accuracy and evaluation.
+- Expand and diversify the labelled dataset.
+- Improve recognition of slang and newer expressions.
+- Strengthen context and negation handling.
+- Add clearer explanations for predictions.
+- Compare the current model with more advanced NLP approaches.
+- Improve testing and evaluation on unseen bios.
 
-## 👩‍💻 Project
+---
 
-**BioCheck** is an NLP and Machine Learning project focused on analysing dating profile text.
+## 👩‍💻 Author
 
-Developed using Python, Scikit-learn and Streamlit.
+**Shreya Kar**  
+B.Tech CSE (AI/ML) Student
+
+Interested in Artificial Intelligence, Machine Learning, Natural Language Processing, and Full Stack Development.
 
 **GitHub:** [SHREYOTHECODINGEXPERTO](https://github.com/SHREYOTHECODINGEXPERTO)
